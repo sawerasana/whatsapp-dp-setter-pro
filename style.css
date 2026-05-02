@@ -1,0 +1,587 @@
+/* ============================================================
+   style.css – WhatsApp Dark‑Themed Glassmorphism DP Setter
+   ============================================================ */
+
+/* Google Fonts (Inter) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ------------------------------------------------------------
+   DESIGN TOKENS (CSS Variables)
+   ------------------------------------------------------------ */
+:root {
+  --bg-primary: #0a1014;
+  --bg-card: #1f2c33;
+  --bg-input: #2a3942;
+  --accent: #00a884;
+  --accent-hover: #009b7a;
+  --text-primary: #e9edef;
+  --text-secondary: #8696a0;
+  --danger: #ea0038;
+  --success: #00a884;
+  --border-color: rgba(233, 237, 239, 0.08);
+  --glass-bg: rgba(31, 44, 51, 0.7);
+  --glass-blur: blur(20px);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ------------------------------------------------------------
+   RESET & GLOBAL STYLES
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.5;
+  padding: 16px;
+}
+
+/* Main wrapper constrains width on larger screens */
+.main-wrapper {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+   GLASSMORPHISM CARD
+   ------------------------------------------------------------ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 28px 24px;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+}
+
+/* ------------------------------------------------------------
+   HEADER
+   ------------------------------------------------------------ */
+.card-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.site-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------
+   FORM ELEMENTS (Input Section)
+   ------------------------------------------------------------ */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.input-label i {
+  color: var(--accent);
+  margin-right: 6px;
+}
+
+.text-input {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.text-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.15);
+}
+
+.help-text {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* File upload area */
+.file-upload-area {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.file-upload-area:hover {
+  border-color: var(--accent);
+}
+
+.file-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.file-upload-label {
+  display: inline-block;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  gap: 8px;
+}
+
+.file-upload-label i {
+  margin-right: 6px;
+}
+
+.file-upload-label:hover {
+  background: var(--accent-hover);
+}
+
+/* Image preview */
+.preview-container {
+  margin-top: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  object-fit: contain;
+}
+
+.remove-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--danger);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  transition: var(--transition);
+}
+
+.remove-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+/* ------------------------------------------------------------
+   BUTTONS
+   ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 168, 132, 0.3);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background: rgba(0, 168, 132, 0.1);
+}
+
+.btn-icon {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 10px;
+  font-size: 1.2rem;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.btn-icon:hover {
+  color: var(--accent);
+}
+
+/* Buttons inside success/error sections */
+#success-section .btn,
+#error-section .btn {
+  width: auto;
+  margin-top: 16px;
+}
+
+/* ------------------------------------------------------------
+   LOADING SPINNER (Section 2)
+   ------------------------------------------------------------ */
+.spinner-container {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.spinner-icon {
+  font-size: 2.5rem;
+  color: var(--accent);
+}
+
+.loading-text {
+  color: var(--text-secondary);
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+
+/* ------------------------------------------------------------
+   PAIRING CODE DISPLAY (Section 3)
+   ------------------------------------------------------------ */
+.instruction-text {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.instruction-text i {
+  margin-right: 6px;
+}
+
+.code-display {
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: var(--accent);
+  background: rgba(0, 168, 132, 0.1);
+  padding: 16px 24px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--accent);
+  margin-bottom: 16px;
+  font-family: 'Courier New', Courier, monospace;
+  animation: pulse 2s infinite ease-in-out;
+  word-break: break-all;
+}
+
+.waiting-text {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------------------
+   SUCCESS SECTION (Section 4)
+   ------------------------------------------------------------ */
+.success-animation {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: var(--success);
+  animation: scaleBounce 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+.success-message {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* ------------------------------------------------------------
+   ERROR SECTION (Section 5)
+   ------------------------------------------------------------ */
+.error-icon-container {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.error-icon {
+  font-size: 4rem;
+  color: var(--danger);
+  animation: scaleBounce 0.5s ease-out;
+}
+
+.error-message {
+  text-align: center;
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+/* ------------------------------------------------------------
+   MODAL
+   ------------------------------------------------------------ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 1;
+  transition: opacity var(--transition);
+}
+
+.modal-content {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--shadow-card);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modal-close-btn:hover {
+  color: var(--danger);
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.info-list li i {
+  color: var(--accent);
+  font-size: 1rem;
+  min-width: 20px;
+  margin-top: 2px;
+}
+
+.modal-privacy {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+.modal-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ------------------------------------------------------------
+   STATE CLASSES (Visibility)
+   ------------------------------------------------------------ */
+.section-visible {
+  display: block;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.section-hidden {
+  display: none !important;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   FOOTER
+   ------------------------------------------------------------ */
+.card-footer {
+  text-align: center;
+  padding-top: 24px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.credits {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.channel-link {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.channel-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------
+   KEYFRAMES
+   ------------------------------------------------------------ */
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+@keyframes scaleBounce {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------
+   MOBILE OPTIMISATIONS
+   ------------------------------------------------------------ */
+@media (max-width: 480px) {
+  .glass-card {
+    padding: 20px 16px;
+  }
+
+  .site-title {
+    font-size: 1.4rem;
+  }
+
+  .code-display {
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    padding: 12px 16px;
+  }
+
+  .btn {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .glass-card {
+    padding: 16px 12px;
+  }
+
+  .input-label {
+    font-size: 0.9rem;
+  }
+
+  .code-display {
+    font-size: 1.6rem;
+  }
+}
